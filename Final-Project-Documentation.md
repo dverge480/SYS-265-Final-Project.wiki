@@ -23,6 +23,17 @@ Configure the IP addresses as needed and visit the pfsense webpage on a workstat
 Also, ping google.com to test outward network connection:
 <img width="1157" height="204" alt="image" src="https://github.com/user-attachments/assets/336f10d3-95e5-4445-b3ff-effc82f8125f" />
 
+On the pfsense webpage, configure the hostname and domain.
+<img width="695" height="216" alt="image" src="https://github.com/user-attachments/assets/ac5fd984-1706-4f18-a720-31f0d84e6d7e" />
+
+Also, configure the IP address given by the SYS-265 professor.
+<img width="640" height="173" alt="image" src="https://github.com/user-attachments/assets/50f21453-81b6-4313-9b1b-d533a7932cfe" />
+
+
+Verify LAN IP address:
+<img width="665" height="141" alt="image" src="https://github.com/user-attachments/assets/133b1126-45d9-452c-adc9-e643ba73568b" />
+
+
 
 ### wks01-final & wks02-final
 
