@@ -33,7 +33,7 @@ The same configuration is on wks02-final, but with a .101 IP address. Names are 
 
 After DC 1 and 2 are configured, go back and change the DNS servers to the DC IP addresses. Also, be sure that wks is domain joined. After this, the setup is complete.
 
-
+<img width="408" height="469" alt="image" src="https://github.com/user-attachments/assets/b88935da-d3f0-446f-884c-69fad6cda212" />
 
 
 ### dc01-final & dc02-final
