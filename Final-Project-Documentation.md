@@ -1,0 +1,85 @@
+# Initial Configuration
+<img width="688" height="1008" alt="image" src="https://github.com/user-attachments/assets/b33f7025-643c-4937-885f-9c47e4785aaa" />
+
+
+### fw01-final
+
+It is important to add 2 network adapters, one that maps to the WAN, and one that maps to the LAN. Answer no to setting up VLANs and DHCP for now.
+
+<img width="867" height="50" alt="image" src="https://github.com/user-attachments/assets/5d9ed116-fb8e-4e87-b541-9a0c111fac28" />
+
+
+Assign the interfaces as shown in the screenshot above.
+
+
+<img width="886" height="158" alt="image" src="https://github.com/user-attachments/assets/e606d415-ec55-455b-a1a6-f2afbc08946e" />
+
+
+Configure the IP addresses as needed and visit the pfsense webpage on a workstation upon completion.
+
+<img width="1440" height="165" alt="image" src="https://github.com/user-attachments/assets/bda740d7-ad70-4634-9d47-d15cb31c2b3a" />
+
+
+Also, ping google.com to test outward network connection:
+<img width="1157" height="204" alt="image" src="https://github.com/user-attachments/assets/336f10d3-95e5-4445-b3ff-effc82f8125f" />
+
+
+### wks01-final & wks02-final
+
+Change the hostnames on each machine once logged in. Then set the network as follows:
+<img width="448" height="528" alt="image" src="https://github.com/user-attachments/assets/217fa70c-9b6f-4c63-80a6-bb3c5e060357" />
+
+The same configuration is on wks02-final, but with a .101 IP address. Names are changed, and the only thing that will be changed after this is the domain and DNS server.
+
+After DC 1 and 2 are configured, go back and change the DNS servers to the DC IP addresses. Also, be sure that wks is domain joined. After this, the setup is complete.
+
+
+
+
+### dc01-final & dc02-final
+
+Set up the corresponding IP address with each referring to the Network Diagram.
+
+
+Use sconfig to set the network settings, hostname, and verify timezone.
+
+Then, exit to command line and execute the following commands:
+
+Install-WindowsFeature AD-Domain-Services -IncludeManagementTools
+
+Install-ADDSForest -DomainName final.local
+
+<img width="940" height="107" alt="image" src="https://github.com/user-attachments/assets/47ee09ed-91c5-4c12-9a97-ae2074628b46" />
+
+
+<img width="787" height="432" alt="image" src="https://github.com/user-attachments/assets/6d81fa27-d1b1-4121-a953-e991ecaa68ba" />
+
+**On dc02-final, simply setup networking and join the domain**
+
+Using the command below, promote the dc to a Domain Controller.
+
+```
+Install-ADDSDomainController `
+  -InstallDns `
+  -Credential (Get-Credential "final\Administrator") `
+  -DomainName "final.local" `
+  -SafeModeAdministratorPassword (ConvertTo-SecureString -AsPlainText "YourPassword123!" -Force)
+
+```
+
+
+### mgmt01-final
+
+First, cable and setup the networking in coordination with the networking diagram.
+
+Next, add the DC servers in server manager.
+
+Now, Install ADDS roles and DNS managing roles on the mgmt server.
+
+<img width="1178" height="233" alt="image" src="https://github.com/user-attachments/assets/5730d546-92e5-43e1-9b81-5099693c07f6" />
+
+Now, make sure the PTR and AAAA records are correct on both DCs.
+
+<img width="228" height="184" alt="image" src="https://github.com/user-attachments/assets/e0e8f3f8-ee14-430a-8a86-0114b2fc2991" />
+
+<img width="634" height="309" alt="image" src="https://github.com/user-attachments/assets/0f1498e9-f151-4501-b69c-ffbf69dd9298" />
