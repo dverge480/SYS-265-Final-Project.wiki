@@ -39,6 +39,8 @@ Verify LAN IP address:
 Change the hostnames on each machine once logged in. Then set the network as follows:
 <img width="448" height="528" alt="image" src="https://github.com/user-attachments/assets/217fa70c-9b6f-4c63-80a6-bb3c5e060357" />
 
+Prior to domain joining them, make sure they are pointing to the firewall. They are standalone machines until they are domain joined.
+
 The same configuration is on wks02-final, but with a .101 IP address. Names are changed, and the only thing that will be changed after this is the domain and DNS server.
 
 After DC 1 and 2 are configured, go back and change the DNS servers to the DC IP addresses. Also, be sure that wks is domain joined after domain creation. After this, the setup is complete.
