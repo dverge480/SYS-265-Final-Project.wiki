@@ -165,6 +165,12 @@ firewall-cmd --reload
 ---
 
 ## Step 3: Configure DHCP Failover
+/etc/dhcp/dhcpd.conf
+
+
+---
+
+### Primary Server Configuration (dhcp01-final)
 
 Edit the config file:
 failover peer "failover-dhcp" {
