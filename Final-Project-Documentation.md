@@ -105,9 +105,9 @@ Some PTR and AAAA records have been added in preparation for milestone 2.
 
 ## dhcp01 Network Configuration
 
-Upon creating our new user row, we can assign this box a hostname and configure network settings.
 
-The tool used for this network configuration is **nmtui**, a graphical interface that can be launched by typing:
+
+The tool used for this network configuration is **nmtui**, a graphical interface that can be launched by typing: nmtui
 
 
 Once executed, you will see three options. To change the hostname:
