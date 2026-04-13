@@ -146,5 +146,35 @@ This is called a **failover configuration**, where if one server goes down, the 
 ## Step 1: Install DHCP
 
 Using yum:
+sudo yum install dhcp
+systemctl enable dhcpd
 
 
+---
+
+## Step 2: Configure Firewall
+
+Add DHCP service:
+firewall-cmd --add-service=dhcp --permanent
+firewall-cmd --reload
+firewall-cmd --add-port=847/tcp --permanent --zone=public
+firewall-cmd --add-port=647/tcp --permanent --zone=public
+firewall-cmd --reload
+
+
+---
+
+## Step 3: Configure DHCP Failover
+
+Edit the config file:
+failover peer "failover-dhcp" {
+primary;
+address 172.16.1.10;
+port 847;
+peer address 172.16.1.11;
+peer port 647;
+max-response-delay 180;
+mclt 1800;
+split 128;
+load balance max seconds 3;
+}
