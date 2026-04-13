@@ -102,7 +102,6 @@ Some PTR and AAAA records have been added in preparation for milestone 2.
 
 # Milestone 2
 
-# DHCP01 Configuration & Redundancy Set-Up
 
 ## dhcp01 Network Configuration
 
@@ -129,19 +128,6 @@ You are now in the **Edit Connection** menu. Configure the following:
 - Gateway → **172.16.1.2**
 - DNS Servers → **172.16.1.12**
 - Search Domain → **final.local**
-
----
-
-## dhcp01 Redundancy Configuration
-
-Our goal is to create a **redundant DHCP setup** between:
-
-- dhcp01-final  
-- dhcp02-final  
-
-This is called a **failover configuration**, where if one server goes down, the other takes over leases and IP assignments.
-
----
 
 ## Step 1: Install DHCP
 
