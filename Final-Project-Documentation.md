@@ -512,23 +512,6 @@ ansible all -m ping -i inventory.txt
 
 ---
 
-## Testing Ansible Connections
-
-### Windows:
-
-
-ansible windows -i inventory.txt -m win_ping -u row-adm@final.local
- --ask-pass
-
-
-### Linux:
-
-
-ansible linux -m ping -i inventory.txt
-
-
----
-
 ## Adding DHCP Servers to Ansible
 
 Create deployer user on:
@@ -599,7 +582,7 @@ ansible-galaxy collection install microsoft.ad
 Run playbook:
 
 
-ansible-playbook -i inventory.txt windows_new_user.yaml -u row-adm@final.local
+ansible-playbook -i inventory.txt windows_new_user.yaml -u deployer@final.local
  --ask-pass
 
 
@@ -672,7 +655,7 @@ ssh-copy-id -i ~/.ssh/id_rsa.pub user@hostname
 ### Windows:
 
 
-ansible windows -i inventory.txt -m win_ping -u row-adm@final.local
+ansible windows -i inventory.txt -m win_ping -u deployer@final.local
  --ask-pass
 
 
