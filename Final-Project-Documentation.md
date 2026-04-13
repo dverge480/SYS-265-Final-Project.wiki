@@ -184,3 +184,27 @@ mclt 1800;
 split 128;
 load balance max seconds 3;
 }
+
+### Shared Configuration (Both DHCP Servers)
+
+subnet 172.16.1.0 netmask 255.255.255.0 {
+option routers 172.16.1.2;
+option subnet-mask 255.255.255.0;
+option domain-search "final.local";
+option domain-name-servers 172.16.1.12, 172.16.1.13;
+max-lease-time 12600;
+default-lease-time 3600;
+
+pool {
+    failover peer "failover-dhcp";
+    range 172.16.1.100 172.16.1.150;
+}
+
+
+---
+
+## Final Step
+
+Restart DHCP service:
+
+systemctl restart dhcpd
