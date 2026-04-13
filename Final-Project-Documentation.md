@@ -94,6 +94,9 @@ Now, make sure the PTR and AAAA records are correct on both DCs.
 
 <img width="634" height="309" alt="image" src="https://github.com/user-attachments/assets/0f1498e9-f151-4501-b69c-ffbf69dd9298" />
 
+<img width="530" height="252" alt="image" src="https://github.com/user-attachments/assets/a5ee20ab-e878-43cc-90aa-8bedb53a741d" />
+Some PTR and AAAA records have been added in preparation for milestone 2.
+
 
 # END MILESTONE 1
 
