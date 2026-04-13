@@ -194,3 +194,84 @@ pool {
 Restart DHCP service:
 
 systemctl restart dhcpd
+
+## dhcp02 Network Configuration
+
+sudo nmtui
+
+
+Once executed, you will see three options. To change the hostname:
+
+- Navigate to **Set system hostname**
+- Enter the new hostname  
+- In our case: **dhcp02-final**
+
+Next:
+
+- Select **Edit a Connection**
+- Choose the first network interface listed
+
+You are now in the **Edit Connection** menu. Configure the following:
+
+- IPv4 Configuration → **Manual**
+- Address → **172.16.1.11/24**
+- Gateway → **172.16.1.2**
+- DNS Servers → **172.16.1.12**
+- Search Domain → **final.local**
+
+---
+
+## dhcp02 Redundancy Configuration
+
+The DHCP02 configuration process is similar to DHCP01, with key differences in failover role assignment.
+
+This server will be configured as the **secondary** failover peer.
+
+---
+
+## Step 1: Install DHCP
+
+Using yum:
+
+sudo yum install dhcp
+systemctl enable dhcpd
+
+
+
+---
+
+## Step 2: Configure Firewall
+
+Add DHCP service:
+firewall-cmd --add-service=dhcp --permanent
+firewall-cmd --reload
+firewall-cmd --add-port=847/tcp --permanent --zone=public
+firewall-cmd --add-port=647/tcp --permanent --zone=public
+firewall-cmd --reload
+
+
+---
+
+## Step 3: Configure DHCP Failover
+
+Edit the config file:
+/etc/dhcp/dhcpd.conf
+
+failover peer "failover-dhcp" {
+secondary;
+address 172.16.1.11;
+port 647;
+peer address 172.16.1.10;
+peer port 847;
+max-response-delay 180;
+mclt 1800;
+load balance max seconds 3;
+}
+---
+
+## Final Step
+
+Restart DHCP service:
+
+
+systemctl restart dhcpd
