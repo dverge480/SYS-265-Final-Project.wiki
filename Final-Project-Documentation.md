@@ -1,7 +1,7 @@
 # Initial Configuration
 <img width="697" height="548" alt="image" src="https://github.com/user-attachments/assets/48e08980-b2d1-4751-9335-ade2fcea8a6d" />
 
-### fw01-final
+## fw01-final
 
 It is important to add 2 network adapters, one that maps to the WAN, and one that maps to the LAN. Answer no to setting up VLANs and DHCP for now.
 
@@ -34,19 +34,19 @@ Verify LAN IP address:
 
 
 
-### wks01-final & wks02-final
+## wks01-final & wks02-final
 
 Change the hostnames on each machine once logged in. Then set the network as follows:
 <img width="448" height="528" alt="image" src="https://github.com/user-attachments/assets/217fa70c-9b6f-4c63-80a6-bb3c5e060357" />
 
 The same configuration is on wks02-final, but with a .101 IP address. Names are changed, and the only thing that will be changed after this is the domain and DNS server.
 
-After DC 1 and 2 are configured, go back and change the DNS servers to the DC IP addresses. Also, be sure that wks is domain joined. After this, the setup is complete.
+After DC 1 and 2 are configured, go back and change the DNS servers to the DC IP addresses. Also, be sure that wks is domain joined after domain creation. After this, the setup is complete.
 
 <img width="408" height="469" alt="image" src="https://github.com/user-attachments/assets/b88935da-d3f0-446f-884c-69fad6cda212" />
 
 
-### dc01-final & dc02-final
+## dc01-final & dc02-final
 
 Set up the corresponding IP address with each referring to the Network Diagram.
 
@@ -78,7 +78,7 @@ Install-ADDSDomainController `
 ```
 
 
-### mgmt01-final
+## mgmt01-final
 
 First, cable and setup the networking in coordination with the networking diagram.
 
@@ -93,3 +93,8 @@ Now, make sure the PTR and AAAA records are correct on both DCs.
 <img width="228" height="184" alt="image" src="https://github.com/user-attachments/assets/e0e8f3f8-ee14-430a-8a86-0114b2fc2991" />
 
 <img width="634" height="309" alt="image" src="https://github.com/user-attachments/assets/0f1498e9-f151-4501-b69c-ffbf69dd9298" />
+
+
+# END MILESTONE 1
+
+## Next Machine
