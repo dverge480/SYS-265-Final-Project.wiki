@@ -84,7 +84,7 @@ First, cable and setup the networking in coordination with the networking diagra
 
 Next, add the DC servers in server manager.
 
-Now, Install ADDS roles and DNS managing roles on the mgmt server.
+Now, Install ADDS roles and DNS managing features that are required to manage the DNS on the DC on the mgmt server.
 
 <img width="1178" height="233" alt="image" src="https://github.com/user-attachments/assets/5730d546-92e5-43e1-9b81-5099693c07f6" />
 
