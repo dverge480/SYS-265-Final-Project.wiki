@@ -277,3 +277,406 @@ Restart DHCP service:
 
 
 systemctl restart dhcpd
+
+
+# MGMT02 Configuration & Ansible Setup
+
+## mgmt02 Netplan Configuration
+
+Change the default password of `champuser` (or your default user). Then configure the Netplan file:
+
+
+cd /etc/netplan
+sudo vi 00-installer-config.yaml
+
+
+Set:
+- IP address
+- Gateway
+- Search domain
+- DNS server
+
+Apply and verify changes:
+
+
+sudo netplan apply
+ip addr
+ip route show
+
+
+---
+
+## mgmt02 Hostname Configuration
+
+
+sudo vi /etc/hostname
+
+
+Change the hostname to:
+
+
+mgmt02-final
+
+
+Update hosts file:
+
+
+sudo vi /etc/hosts
+
+
+---
+
+### For Cloud Ubuntu 20.04 Only
+
+
+sudo vi /etc/cloud/cloud.cfg
+
+
+Ensure:
+
+
+preserve_hostname: true
+
+
+Reboot:
+
+
+sudo systemctl reboot
+
+
+---
+
+## DNS Configuration
+
+Add forward and reverse lookup records for:
+
+- **mgmt02-final → 172.16.1.60**
+
+on:
+
+- **dc01-final**  
+- (Automatically replicates to dc02-final if redundancy is configured)
+
+---
+
+## mgmt02 Domain Joining
+
+Install required packages:
+
+
+sudo apt-get update
+sudo apt install realmd sssd sssd-tools libnss-sss libpam-sss adcli samba-common-bin oddjob oddjob-mkhomedir packagekit
+
+
+Discover domain:
+
+
+realm discover final.local
+
+
+Join domain:
+
+
+sudo realm join final.local
+
+
+---
+
+## Installing Ansible & OpenSSH
+
+### Install Ansible (mgmt02-final)
+
+
+sudo apt install ansible sshpass python3-paramiko
+
+
+---
+
+## Install OpenSSH on Windows Servers (dc01 & dc02)
+
+Run in PowerShell:
+
+
+Add-WindowsCapability -Online -Name OpenSSH.Server~~~~0.0.1.0
+Start-Service sshd
+Set-Service -Name sshd -StartupType 'Automatic'
+Set-ItemProperty "HKLM:\Software\Microsoft\Powershell\1\ShellIds" -Name ConsolePrompting -Value $true
+New-ItemProperty -Path HKLM:\SOFTWARE\OpenSSH -Name DefaultShell -Value "C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe" -PropertyType String -Force
+
+
+---
+
+## Alternative OpenSSH Install (If PowerShell Method Fails)
+
+Download latest release:  
+https://github.com/PowerShell/Win32-OpenSSH/releases
+
+Then:
+
+
+Unblock-File .\Downloads\OpenSSH-Win64.zip
+Expand-Archive .\Downloads\OpenSSH-Win64.zip -DestinationPath .
+Copy-Item -Recurse .\OpenSSH-Win64\ 'C:'
+icacls C:\OpenSSH-Win64\libcrypto.dll /grant Everyone:RX
+
+
+Run installer:
+
+
+.\install-sshd.ps1
+
+
+Enable services:
+
+
+sc.exe config sshd start= auto
+sc.exe config ssh-agent start= auto
+sc.exe start sshd
+sc.exe start ssh-agent
+
+
+Open firewall port:
+
+
+New-NetFirewallRule -DisplayName "Allow SSH" -Direction Inbound -Protocol TCP -LocalPort 22 -Action Allow
+
+
+---
+
+## Passwordless SSH (Linux Machines)
+
+Create `deployer` user on all Linux machines:
+
+
+adduser deployer
+passwd deployer
+usermod -aG sudo deployer
+
+
+(CentOS only)
+
+usermod -aG wheel deployer
+
+
+Allow sudo without password:
+
+
+sudo vi /etc/sudoers.d/sys265
+
+
+Add:
+
+
+deployer ALL=(ALL) NOPASSWD: ALL
+
+
+---
+
+## SSH Key Setup (from mgmt02-final)
+
+
+ssh-keygen
+ssh-copy-id -i ~/.ssh/id_rsa.pub user@hostname
+eval $(ssh-agent)
+ssh-add -t 14400
+
+
+Test SSH login:
+
+
+ssh user@hostname
+
+
+---
+
+## First Ansible Setup
+
+
+cd ~
+mkdir -p ansible/roles
+cd ansible
+
+
+Create inventory:
+
+
+echo util01-final >> inventory.txt
+cat inventory.txt
+
+
+Test:
+
+
+ansible all -m ping -i inventory.txt
+
+
+---
+
+## Testing Ansible Connections
+
+### Windows:
+
+
+ansible windows -i inventory.txt -m win_ping -u row-adm@final.local
+ --ask-pass
+
+
+### Linux:
+
+
+ansible linux -m ping -i inventory.txt
+
+
+---
+
+## Adding DHCP Servers to Ansible
+
+Create deployer user on:
+
+- dhcp01-final  
+- dhcp02-final  
+
+Then from mgmt02:
+
+
+ssh-copy-id -i ~/.ssh/id_rsa.pub user@hostname
+
+
+Test SSH connectivity.
+
+Update inventory file to include both DHCP servers.
+
+---
+
+## Final Ansible Connectivity Test (Milestone 02)
+
+Ensure connectivity between:
+
+- util01-final  
+- dc01-final  
+- dc02-final  
+- dhcp01-final  
+- dhcp02-final  
+
+---
+
+## Deploying GitLab on util01
+
+Install role:
+
+
+ansible-galaxy role install juliovp01.gitlab-centos
+
+
+Run playbook:
+
+
+ansible-playbook -i inventory.txt gitlab.yml
+
+
+Access:
+
+
+http://172.16.1.15/
+
+
+Reset password:
+
+
+sudo gitlab-rake "gitlab:password:reset"
+
+
+---
+
+## Managing Windows Users with Ansible
+
+Install module:
+
+
+ansible-galaxy collection install microsoft.ad
+
+
+Run playbook:
+
+
+ansible-playbook -i inventory.txt windows_new_user.yaml -u row-adm@final.local
+ --ask-pass
+
+
+---
+
+## Ansible Vault
+
+Create vault file:
+
+
+domain_password: "your_password"
+
+
+Encrypt:
+
+
+ansible-vault encrypt vault.yml
+
+
+---
+
+## Add Linux Local User via Ansible
+
+Run:
+
+
+ansible-playbook -i inventory.txt linux_new_localuser.yaml
+
+
+---
+
+## Final Expansion (Milestone 03)
+
+Add:
+
+- dfs01-final  
+- dfs02-final  
+- docker01-final  
+
+---
+
+## OpenSSH on DFS Servers
+
+
+Add-WindowsCapability -Online -Name OpenSSH.Server~~~~0.0.1.0
+Start-Service sshd
+Set-Service -Name sshd -StartupType 'Automatic'
+
+
+Open firewall:
+
+
+New-NetFirewallRule -DisplayName "Allow SSH" -Direction Inbound -Protocol TCP -LocalPort 22 -Action Allow
+
+
+---
+
+## Passwordless SSH for docker01
+
+Repeat deployer setup and key copy:
+
+
+ssh-copy-id -i ~/.ssh/id_rsa.pub user@hostname
+
+
+---
+
+## Final Connection Test
+
+### Windows:
+
+
+ansible windows -i inventory.txt -m win_ping -u row-adm@final.local
+ --ask-pass
+
+
+### Linux:
+
+
+ansible linux -m ping -i inventory.txt
