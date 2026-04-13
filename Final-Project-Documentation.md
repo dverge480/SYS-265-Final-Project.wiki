@@ -1,4 +1,4 @@
-# Initial Configuration
+# Milestone 1
 <img width="697" height="548" alt="image" src="https://github.com/user-attachments/assets/48e08980-b2d1-4751-9335-ade2fcea8a6d" />
 
 ## fw01-final
@@ -100,6 +100,51 @@ Now, make sure the PTR and AAAA records are correct on both DCs.
 Some PTR and AAAA records have been added in preparation for milestone 2.
 
 
-# END MILESTONE 1
+# Milestone 2
 
-## Next Machine
+# DHCP01 Configuration & Redundancy Set-Up
+
+## dhcp01 Network Configuration
+
+Upon creating our new user row, we can assign this box a hostname and configure network settings.
+
+The tool used for this network configuration is **nmtui**, a graphical interface that can be launched by typing:
+
+
+Once executed, you will see three options. To change the hostname:
+
+- Navigate to **Set system hostname**
+- Enter the new hostname  
+- In our case: **dhcp01-final**
+
+Next:
+
+- Select **Edit a Connection**
+- Choose the first network interface listed
+
+You are now in the **Edit Connection** menu. Configure the following:
+
+- IPv4 Configuration → **Manual**
+- Address → **172.16.1.10/24**
+- Gateway → **172.16.1.2**
+- DNS Servers → **172.16.1.12**
+- Search Domain → **final.local**
+
+---
+
+## dhcp01 Redundancy Configuration
+
+Our goal is to create a **redundant DHCP setup** between:
+
+- dhcp01-final  
+- dhcp02-final  
+
+This is called a **failover configuration**, where if one server goes down, the other takes over leases and IP assignments.
+
+---
+
+## Step 1: Install DHCP
+
+Using yum:
+
+
