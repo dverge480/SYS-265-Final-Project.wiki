@@ -2,23 +2,30 @@
 <img width="697" height="548" alt="image" src="https://github.com/user-attachments/assets/48e08980-b2d1-4751-9335-ade2fcea8a6d" />
 
 ## fw01-final
-
-It is important to add 2 network adapters, one that maps to the WAN, and one that maps to the LAN. Answer no to setting up VLANs and DHCP for now.
+---
+####Hardware 
+It is important to add 2 network adapters, one that maps to the WAN, and one that maps to the LAN. 
+Answer no to setting up VLANs and DHCP for now. This should be repeated for both the WAN and LAN.
 
 <img width="867" height="50" alt="image" src="https://github.com/user-attachments/assets/5d9ed116-fb8e-4e87-b541-9a0c111fac28" />
 
-
-Assign the interfaces as shown in the screenshot above.
+---
+#### Assigning Interfaces
+Assign the interfaces as shown in the screenshot above. The WAN is typically the first interface (em0) and the LAN is usually the (em1).
 
 
 <img width="886" height="158" alt="image" src="https://github.com/user-attachments/assets/e606d415-ec55-455b-a1a6-f2afbc08946e" />
 
-
-Configure the IP addresses as needed and visit the pfsense webpage on a workstation upon completion.
+---
+#### Configuring IP Addresses
+Configure the IP addresses as needed (according to network diagram) and visit the pfsense webpage on a workstation upon completion.
+User: admin
+Password: pfsense
 
 <img width="1440" height="165" alt="image" src="https://github.com/user-attachments/assets/bda740d7-ad70-4634-9d47-d15cb31c2b3a" />
 
-
+---
+#### Connectivity and Configuration
 Also, ping google.com to test outward network connection:
 <img width="1157" height="204" alt="image" src="https://github.com/user-attachments/assets/336f10d3-95e5-4445-b3ff-effc82f8125f" />
 
@@ -33,9 +40,11 @@ Verify LAN IP address:
 <img width="665" height="141" alt="image" src="https://github.com/user-attachments/assets/133b1126-45d9-452c-adc9-e643ba73568b" />
 
 
-
+---
 ## wks01-final & wks02-final
 
+---
+#### Configuration
 Change the hostnames on each machine once logged in. Then set the network as follows:
 <img width="448" height="528" alt="image" src="https://github.com/user-attachments/assets/217fa70c-9b6f-4c63-80a6-bb3c5e060357" />
 
