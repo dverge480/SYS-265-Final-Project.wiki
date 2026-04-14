@@ -70,7 +70,8 @@ Use sconfig to set the network settings, hostname, and verify timezone.
 
 Then, exit to command line and execute the following commands:
 
-```Install-WindowsFeature AD-Domain-Services -IncludeManagementTools
+```
+Install-WindowsFeature AD-Domain-Services -IncludeManagementTools
 
 Install-ADDSForest -DomainName final.local
 ```
