@@ -146,8 +146,8 @@ You are now in the **Edit Connection** menu. Configure the following:
 
 ## Step 1: Install DHCP
 
-Using yum:
-sudo yum install dhcp
+Using apt:
+sudo apt install dhcp
 systemctl enable dhcpd
 
 
@@ -246,9 +246,9 @@ This server will be configured as the **secondary** failover peer.
 
 ## Step 1: Install DHCP
 
-Using yum:
+Using apt:
 
-sudo yum install dhcp
+sudo apt install dhcp
 systemctl enable dhcpd
 
 
