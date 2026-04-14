@@ -4,7 +4,7 @@
 | Num.2 | DHCP1 and DHCP2 should provide DHCP services to your LAN. They should also be redundant. Turn off DHCP1 or 2 and ipconfig/release and /renew from W1. | YES (Bran)|
 | Num.3 | MGMT2 will be an Ansible controller system that can control your entire domain, with the exception of Windows workstations and the firewall. You should be able to run interactive commands against all these systems. |YES (Dylan) |
 | Num.4 | Util will be a system that you can provision with a new application via MGMT2 and Ansible. It can also be used to assist in meeting other requirements. Deploy an application that has not been covered in class to util, using an Ansible playbook. | |
-| Num.5 | MGMT1, DC1, DC2, DFS1, DFS2 and your workstations wks01 wks02 represent your Active Directory Infrastructure. Join all Windows systems to the domain and at least one of your Linux systems. | |
+| Num.5 | MGMT1, DC1, DC2, DFS1, DFS2 and your workstations wks01 wks02 represent your Active Directory Infrastructure. Join all Windows systems to the domain and at least one of your Linux systems. |YES (Bran & Dylan) |
 | Num.6 | Create an AD security group called linux-admins. Members of this group should be able to sudo to root on one of your Linux systems (this has some implied sub requirements). | |
 | Num.7 | Install docker and a wiki/application of your choice on docker. (NOT WORDPRESS!) | |
 | Num.8 | Create a Domain Group Policy that allows W1 + W2 to remote desktop between one another. | |
