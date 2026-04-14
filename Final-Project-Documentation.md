@@ -37,6 +37,8 @@ Also, configure the IP address given by the SYS-265 professor.
 
 
 Verify LAN IP address:
+
+
 <img width="665" height="141" alt="image" src="https://github.com/user-attachments/assets/133b1126-45d9-452c-adc9-e643ba73568b" />
 
 
@@ -52,11 +54,13 @@ Prior to domain joining them, make sure they are pointing to the firewall. They 
 
 The same configuration is on wks02-final, but with a .101 IP address. Names are changed, and the only thing that will be changed after this is the domain and DNS server.
 
+---
+#### Domain/DNS Configuration
 After DC 1 and 2 are configured, go back and change the DNS servers to the DC IP addresses. Also, be sure that wks is domain joined after domain creation. After this, the setup is complete.
 
 <img width="408" height="469" alt="image" src="https://github.com/user-attachments/assets/b88935da-d3f0-446f-884c-69fad6cda212" />
 
-
+---
 ## dc01-final & dc02-final
 
 Set up the corresponding IP address with each referring to the Network Diagram.
@@ -66,9 +70,10 @@ Use sconfig to set the network settings, hostname, and verify timezone.
 
 Then, exit to command line and execute the following commands:
 
-Install-WindowsFeature AD-Domain-Services -IncludeManagementTools
+```Install-WindowsFeature AD-Domain-Services -IncludeManagementTools
 
 Install-ADDSForest -DomainName final.local
+```
 
 <img width="940" height="107" alt="image" src="https://github.com/user-attachments/assets/47ee09ed-91c5-4c12-9a97-ae2074628b46" />
 
