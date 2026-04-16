@@ -824,3 +824,160 @@ Join domain:
 
 realm join --user=your-domain-admin-username@final.local
  final.local
+
+
+
+
+# DFS Configuration (DFS01-final & DFS02-final)
+
+## Install File Server Role (DFS01 & DFS02)
+
+Install the **File Server role** on both:
+
+- dfs01-final  
+- dfs02-final  
+
+This enables basic file sharing capabilities required for DFS services.
+
+---
+
+## Verify Administrative Access
+
+From **mgmt01-final (Server Manager)**:
+
+- Open **Computer Management**
+- Connect to **dfs01-final**
+- Confirm remote management and file services access are working
+
+---
+
+## Install DFS Management Tools (mgmt01-final)
+
+On **mgmt01-final**, install:
+
+- DFS Management Tools
+- Remote Server Administration Tools (RSAT) for File Services
+
+This allows centralized DFS administration.
+
+---
+
+## Install DFS Roles on mgmt01-final
+
+Using **Server Manager → Add Roles and Features**, install:
+
+- DFS Namespace
+- DFS Replication
+- File and Storage Services tools
+
+Also ensure **Group Policy Management Tools** are installed if not already present.
+
+---
+
+## Enable DFS Replication on DFS Servers
+
+On both:
+
+- dfs01-final  
+- dfs02-final  
+
+Install the:
+
+- DFS Replication role service
+
+This allows synchronization between both file servers.
+
+---
+
+## Confirm DFS Management Access
+
+From **mgmt01-final**, verify that:
+
+- DFS Management Console is available under **Tools**
+- You can access File and Storage Services
+- DFS Namespace and Replication tools are visible
+
+---
+
+# Creating DFS Namespace & Shared Folders
+
+## Create DFS Namespace (mgmt01-final)
+
+On **mgmt01-final**, open:
+
+- Server Manager → Tools → DFS Management
+
+Start the **New Namespace Wizard**.
+
+Configure:
+
+- Namespace Server: mgmt01-final  
+- Namespace Type: Domain-based namespace  
+- Local path: `C:\DFSRoots\dfshare`
+
+Set permissions to allow:
+
+- Read access for users  
+- Write access for authenticated users  
+
+---
+
+## Add DFS Servers to Namespace
+
+Add the following servers:
+
+- dfs01-final  
+- dfs02-final  
+
+This creates a **replication group automatically**.
+
+---
+
+## Configure Replication Settings
+
+During setup:
+
+- Select **Full Mesh topology**
+- Allow automatic replication between both DFS servers
+- Confirm all configuration steps complete successfully
+
+---
+
+# Group Policy: Home Directories & Roaming Profiles
+
+## Create Organizational Unit (OU)
+
+On **Active Directory Users and Computers**:
+
+- Create a new OU for workstation machines
+- Move the following into the OU:
+  - wks01-final  
+  - wks02-final  
+
+This OU will be used for Group Policy application.
+
+---
+
+## Create Group Policy Object (GPO)
+
+On **Group Policy Management**:
+
+- Right-click the WKS OU
+- Select **Create a GPO in this domain**
+- Name it appropriately (e.g., “DFS User Profile Policy”)
+
+---
+
+## Configure Home Folder Redirection
+
+Edit the GPO:
+
+Navigate to:
+
+- User Configuration → Administrative Templates → System → User Profiles
+
+Enable:
+
+- Set user home folder
+
+Set the path to the DFS share:
