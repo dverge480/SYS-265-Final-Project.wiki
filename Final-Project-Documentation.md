@@ -981,3 +981,24 @@ Enable:
 - Set user home folder
 
 Set the path to the DFS share:
+
+
+## Configure Home Folder Redirection
+
+Edit the GPO:
+
+Navigate to:
+
+- User Configuration → Administrative Templates → System → User Profiles
+
+Enable:
+
+- Set user home folder
+
+Set the path to the DFS share:
+
+\\dfs-final\dfs\%USERNAME%
+
+Notes:
+- %USERNAME% automatically creates individual user folders
+- Each user gets a unique directory on the DFS share
