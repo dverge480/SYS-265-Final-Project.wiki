@@ -3,7 +3,7 @@
 
 ## fw01-final
 ---
-####Hardware 
+#### Hardware 
 It is important to add 2 network adapters, one that maps to the WAN, and one that maps to the LAN. 
 Answer no to setting up VLANs and DHCP for now. This should be repeated for both the WAN and LAN.
 
