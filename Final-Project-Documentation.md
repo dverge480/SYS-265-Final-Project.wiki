@@ -678,3 +678,149 @@ ansible windows -i inventory.txt -m win_ping -u deployer@final.local
 
 
 ansible linux -m ping -i inventory.txt
+
+
+
+
+
+
+# UTIL01 Configuration
+
+## Network Configuration (nmtui)
+
+Launch Network Manager TUI:
+
+
+nmtui
+
+
+Navigate:
+
+- **Edit a connection → Edit**
+
+Under **IPv4 Configuration**:
+
+- Change from **Automatic → Manual**
+- Select **Show**
+- Configure the following:
+  - Address
+  - Gateway
+  - DNS Servers
+  - Search Domains
+
+Save settings:
+
+- Press **OK → Back**
+- Select **Set system hostname**
+- Set hostname to:
+
+
+util01-final
+Exit TUI:
+
+
+clear
+
+
+Restart network service:
+
+
+systemctl restart network
+
+
+---
+
+## Change User Password
+
+To change an existing user's password:
+
+
+passwd username
+
+
+---
+
+## Disable Root SSH Access
+
+Edit SSH configuration:
+
+
+sudo vi /etc/ssh/sshd_config
+
+
+Find:
+
+
+#PermitRootLogin yes
+
+Modify to:
+
+
+PermitRootLogin no
+
+
+Save and exit:
+
+- `:w` → write  
+- `:wq` → write and quit  
+
+Restart SSH service:
+
+
+systemctl restart sshd
+systemctl start sshd
+
+
+---
+
+## Add util01-final to DNS
+
+From **mgmt01-final VM**:
+
+Navigate:
+
+- Server Manager → DNS  
+- Select **dc01-final → DNS Manager**
+
+Steps:
+
+- Forward Lookup Zones → **final.local**
+- Right-click → **New Host (A or AAAA)**
+
+Add:
+- Hostname: `util01-final`
+- IP Address
+- Check **Create associated PTR record**
+
+**Note:**  
+Changes made on **dc01-final** will replicate to **dc02-final** automatically.
+
+---
+
+## Domain Joining
+
+Install required packages:
+
+
+sudo yum install realmd
+
+
+Discover domain:
+
+
+realm discover final.local
+
+
+Install dependencies:
+
+
+sudo yum update
+sudo yum install epel-release
+sudo yum install sssd sssd-tools libnss-sss libpam-sss adcli samba-common-bin oddjob oddjob-mkhomedir packagekit
+
+
+Join domain:
+
+
+realm join --user=your-domain-admin-username@final.local
+ final.local
