@@ -832,6 +832,11 @@ realm join --user=your-domain-admin-username@final.local
 
 ## Install File Server Role (DFS01 & DFS02)
 
+
+<img width="660" height="487" alt="image" src="https://github.com/user-attachments/assets/a9843e6d-1f66-47e0-81ea-8a9f990b9358" />
+
+
+
 Install the **File Server role** on both:
 
 - dfs01-final  
