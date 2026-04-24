@@ -7,7 +7,7 @@
 | Num.5 | MGMT1, DC1, DC2, DFS1, DFS2 and your workstations wks01 wks02 represent your Active Directory Infrastructure. Join all Windows systems to the domain and at least one of your Linux systems. |YES (Bran & Dylan) |
 | Num.6 | Create an AD security group called linux-admins. Members of this group should be able to sudo to root on one of your Linux systems (this has some implied sub requirements). |YES (Dylan)|
 | Num.7 | Install docker and a wiki/application of your choice on docker. (NOT WORDPRESS!) |YES (Dylan) |
-| Num.8 | Create a Domain Group Policy that allows W1 + W2 to remote desktop between one another. |IN PROGRESS |
+| Num.8 | Create a Domain Group Policy that allows W1 + W2 to remote desktop between one another. |IN PROGRESS (FAILED) |
 | Num.9 | Create a Domain Group Policy that applies corporate wallpaper to W1 + W2 + MGMT1. | YES (Dylan)|
 | Num.10 | Create a Domain group policy that moves W1 and W2 user profiles and home directories to a DFS share. | YES (Dylan)|
 | Num.11 | Use Ansible to install an apt-package. |YES (Dylan) |
